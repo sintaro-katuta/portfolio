@@ -30,7 +30,7 @@ test("Cloudflareの配信先と公開ページのURLが一致する", async () =
 		{ pattern: "portfolio.sintaro-katuta.com", custom_domain: true },
 	]);
 	assert.equal(config.workers_dev, false);
-	assert.equal(config.preview_urls, false);
+	assert.equal(config.preview_urls, true);
 	assert.deepEqual(config.previews, {});
 	const vercel = JSON.parse(
 		await readFile(new URL("../vercel.json", import.meta.url), "utf8"),

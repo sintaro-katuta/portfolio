@@ -1,4 +1,13 @@
-# 2026年12月24日の検証記録
+# ポートフォリオの検証記録
+
+## 2026年12月25日　CIとCloudflareのプレビュー
+
+- [PR #30の初回実行](https://github.com/sintaro-katuta/portfolio/actions/runs/51620274043) で、Biome、単体テスト9件、Nuxtビルド、WranglerのドライランとPlaywrightの36件が成功した。CI成果物のサイトアイコン2種はリポジトリのものと一致し、公開ファイルに認証情報の参照はなかった。
+- 初回の公開ジョブはトークンが未設定のためCloudflareへの送信前に停止した。同じコミットに対するVercelの新規デプロイはなかった。
+- 手元から作ったプレビューは当初URLが無効だった。Workerの `workers_dev` を無効に保ち、`preview_urls` を有効にした。`node scripts/verify-site.mjs --release --pr 30` でビルドIDの一致、4ページの正規URLと検索除外、アイコンと画像、サイトマップ、記事APIの14件、404応答を確認した。
+- 最新の実行結果は [GitHub Actions](https://github.com/sintaro-katuta/portfolio/actions/workflows/portfolio.yml) と[デプロイ履歴](https://github.com/sintaro-katuta/portfolio/deployments) で確認できる。
+
+## 2026年12月24日　初回の公開
 
 [本番](https://portfolio.sintaro-katuta.com/) はCloudflare Workersの `sintaro-katuta-portfolio` で配信。アイコン更新後の検証済みバージョンは `44acae3c-8c08-4db8-a873-63b6119acf85`。直前の検証済みバージョンは `37dfc06b-7e58-4b76-b0f5-b47944563ac1`。
 

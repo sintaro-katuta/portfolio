@@ -10,6 +10,8 @@
 2. [GitHubのActions secrets](https://github.com/sintaro-katuta/portfolio/settings/secrets/actions) に `CLOUDFLARE_API_TOKEN` と対象の `CLOUDFLARE_ACCOUNT_ID` をリポジトリのシークレットとして登録する。値はファイル、ログ、PR本文に書かない。
 3. [Actions](https://github.com/sintaro-katuta/portfolio/actions/workflows/portfolio.yml) で `quality` と `test` に続き `publish` が成功することを確認する。認証情報がない場合は公開ジョブが失敗する。登録後に最新の実行を再実行できる。成果物は3日間保存する。期限が過ぎた場合はすべてのジョブを再実行する。
 
+本番の `workers_dev` は無効のまま、`preview_urls` を有効にしておく。この設定でPRと[バージョン別のURL](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)が利用できる。どちらもアクセス制限はない。公開可能な情報だけを配信する。初回はWorkerの設定にも反映が必要で、CIのバージョン配信ではドメイン設定を変更しない。
+
 PR番号が30の場合、URLは `https://pr-30-sintaro-katuta-portfolio.sintaro-katuta.workers.dev/` で、`node scripts/verify-site.mjs --pr 30` で確認できる。PR終了時に `cleanup` がそのプレビューだけを削除する。削除エラー時はPRが閉じていることを確認し、対象番号を指定して `npx --yes wrangler@4.168.0 preview delete --name pr-30` を実行する。
 
 `master` の更新で本番を配信する。手動実行時も本番公開は最新の `master` に限る。配信後のエラーは自動で切り戻さないため、下記の手順で公開状況とWorkerのバージョンを確認する。[VercelのGit設定](https://vercel.com/docs/project-configuration/git-configuration) は [vercel.json](../../../vercel.json) で無効化する。設定ファイルを含まない旧ブランチは対象外。
