@@ -27,11 +27,11 @@ npx --yes wrangler@4.168.0 whoami
 
 未認証なら `npx --yes wrangler@4.168.0 login` で、対象ゾーンにWorkerを公開できるアカウントを使用する。初めて別のホスト名に移す場合は、既存サイト、DNS、Workersのルートとカスタムドメインを先に確認する。`yarn cf:domain` は未使用のホスト名を調べるためのコマンドで、現在の本番ドメインではDNSレコードを見つけて停止する。
 
-## 記事と秘密情報
+## Qiitaの公開記事
 
-Qiitaの公開記事を読むためにトークンの設定は不要。公開記事以外は扱わない。任意の `QIITA_ACCESS_TOKEN` はサーバー専用。必要になった場合に限り、[Workersのシークレット](https://developers.cloudflare.com/workers/configuration/secrets/) として登録し、公開設定やリポジトリには入れない。以前公開された可能性のあるキーは再利用しない。ローカルのWranglerは `.env.local` も読み込むため、不要な古い設定に注意する。
+記事APIと保存用データの更新は、ローカル・本番ともに認証なしで公開記事を取得する。Docker Composeも `.env.local` なしで起動できる。以前の設定が残っている場合は `.env.local` から `QIITA_ACCESS_TOKEN` の行を削除し、開発サーバーを再起動する。ほかに利用先がないトークンは[Qiitaのアプリケーション設定](https://qiita.com/settings/applications)で失効させる。
 
-`yarn articles:refresh` は現在取得できる公開記事のID、タイトル、日付、タグのみを保存する。認証情報は使わない。記事の非公開化や削除後には保存データも更新し、再ビルドする。APIが空のときは既存のファイルを維持するため、すべて削除した場合は手動で内容を確認する。
+`yarn articles:refresh` は現在取得できる公開記事のID、タイトル、日付、タグのみを保存する。記事の非公開化や削除後には保存データも更新し、再ビルドする。APIが空のときは既存のファイルを維持するため、すべて削除した場合は手動で内容を確認する。
 
 ## 更新と公開
 
@@ -62,7 +62,7 @@ node scripts/verify-site.mjs --release
 
 - [公開確認スクリプト](../../../scripts/verify-site.mjs) は4ページの200応答と正規URL、記事の件数、昼夜の背景と共有画像、サイトマップ、robots.txt、存在しないURLの404応答を調べる。
 - 直後にだけ失敗した場合は、再度 `yarn cf:verify` で確認する。継続する場合はCloudflareダッシュボードでドメインの紐付けとデプロイ履歴を調べ、`npx --yes wrangler@4.168.0 tail sintaro-katuta-portfolio` でエラーを確認する。ログを共有する際は秘密情報と個人情報を除く。
-- 記事だけが502ならQiitaの稼働状況とアクセス制限、シークレットの有無を確認する。記事一覧は保存済みのリンクを表示し続ける。ローカルでだけ失敗する場合は端末のDNSと外部へのHTTPS接続を確認する。
+- `/api/articles` だけが502ならQiitaの稼働状況と[APIの利用制限](https://qiita.com/api/v2/docs)を確認する。Qiitaが429を返す場合は制限の解除を待つ。記事一覧は保存済みのリンクを表示し続ける。ローカルでだけ失敗する場合は端末のDNSと外部へのHTTPS接続を確認する。
 - 通常のリンク・正規URLにはHTTPSを使う。ほかのサービスに影響するゾーン共通の設定は変更しない。
 
 ## 切り戻し
