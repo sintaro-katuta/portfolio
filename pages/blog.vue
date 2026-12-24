@@ -1,34 +1,24 @@
-<template>
-  <Header />
-  <p id="title" class="font-appleSystem font-medium text-3xl text-center p-4">🌟 Blog 📗</p>
-  <UContainer class="w-full h-full grid md:grid-cols-2 max-md:grid-cols-1 gap-4 py-8">
-    <UCard hover v-for="article in articles" :key="article.id" class="article w-full h-full">
-      <template #header>
-        <div class="flex items-center gap-4 py-2">
-          <img :src="article.user.profile_image_url" alt="" class="w-8 h-8 rounded-full" />
-          <p class="text-sm text-gray-500">{{ article.user.id }}({{ article.user.name }})</p>
-        </div>
-        <div class="flex justify-between items-center">
-          <ULink as="button" :to="article.url" class="title text-xl font-bold truncate hover:underline">{{ article.title }}</ULink>
-        </div>
-      </template>
-      <p class="truncate">{{ article.description }}</p>
-        <div class="flex gap-2 mb-4">
-          <p v-for="tag in article.tags" class="text-sm border bg-slate-100 dark:bg-gray-600 rounded-xl p-1 px-2">#{{ tag.name }}</p>
-        </div>
-        <div class="flex items-center justify-start gap-4">
-          <div class="flex items-center gap-1">
-            <UIcon name="i-mi:heart" class="w-4 h-4" />
-            <p class="like text-sm text-gray-500">{{ article.likes_count }}</p>
-          </div>
-          <p class="text-sm text-gray-500">作成日: {{ new Date(article.created_at).toLocaleDateString() }}</p>
-        </div>
-    </UCard>
-  </UContainer>
-</template>
+<script setup lang="ts">
+import { qiita } from "~/data/works";
 
-<script setup>
-const { data: articles } = await useFetch("/api/articles", {
-	default: () => [],
+const description =
+	"勝田紳太郎がQiitaに書いた、個人開発やWeb技術に関する記事です。";
+useSeoMeta({
+	title: "Articles",
+	ogTitle: "Articles | Sintaro Katuta",
+	description,
+	ogDescription: description,
 });
 </script>
+
+<template>
+  <div class="wrap subpage narrow">
+    <SectionHeading section="blog" page />
+    <ArticleList />
+    <p class="more">
+      <a :href="qiita" target="_blank" rel="noopener noreferrer" class="text-link">
+        Qiitaですべての記事を見る <SiteIcon name="external" />
+      </a>
+    </p>
+  </div>
+</template>

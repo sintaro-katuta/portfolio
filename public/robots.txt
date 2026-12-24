@@ -1,1 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
 
+Sitemap: https://portfolio.sintaro-katuta.com/sitemap.xml
