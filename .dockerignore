@@ -1,0 +1,15 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler
+.npmrc
+*.key
+*.pem
+.git
+.cache
+.nuxt
+.output
+node_modules
+playwright-report
+test-results

@@ -28,16 +28,7 @@
 </template>
 
 <script setup>
-const config = useRuntimeConfig();
-const { data: articles, error } = await useFetch(
-	"https://qiita.com/api/v2/users/sintaro-katuta/items",
-	{
-		headers: {
-			Authorization: `Bearer ${config.public.QIITA_ACCESS_TOKEN}`,
-		},
-	},
-);
-if (error.value) {
-	console.error(error.value);
-}
+const { data: articles } = await useFetch("/api/articles", {
+	default: () => [],
+});
 </script>
