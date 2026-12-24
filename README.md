@@ -7,7 +7,7 @@ Nuxt 4とVue 3で作った個人開発のポートフォリオです。Cloudflar
 ## 作品・記事・プロフィールを更新する
 
 - [data/works.ts](data/works.ts) の `works` に作品を追加します。配列の先頭3件がトップにも並びます。公開先や配布先がある場合は `link` にURLとボタン名を入れます。省略するとGitHubを案内します。カバー画像は [public/images/works](public/images/works) に16対9で置きます。
-- 記事は [Qiita](https://qiita.com/sintaro-katuta) の公開記事を読み込みます。通常はトークン不要です。記事の追加や削除後に `yarn articles:refresh` を実行し、初期表示と取得失敗時に使う [data/articles.json](data/articles.json) の差分も確認します。
+- 記事一覧はローカルでも本番でも [Qiita](https://qiita.com/sintaro-katuta) の公開記事を認証なしで取得します。記事の追加や削除後に `yarn articles:refresh` を実行し、初期表示と取得失敗時に使う [data/articles.json](data/articles.json) の差分も確認します。
 - 自己紹介は [ProfileSummary.vue](components/ProfileSummary.vue) と [profile.vue](pages/profile.vue)、トップの一言は [index.vue](pages/index.vue) にあります。画面の配色とサイズは [main.css](assets/css/main.css) で調整できます。
 - アイコンは [assets/images/avatar.jpg](assets/images/avatar.jpg) をヘッダーと自己紹介で共用しています。差し替えるときは [タブ用](public/favicon.ico) と [ホーム画面用](public/icon.png) も再出力し、[nuxt.config.ts](nuxt.config.ts) のアイコンURLのバージョンを更新します。
 

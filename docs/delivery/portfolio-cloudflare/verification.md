@@ -1,5 +1,12 @@
 # ポートフォリオの検証記録
 
+## 2026年12月25日　Qiitaの認証処理を削除（条件3）
+
+- [記事の取得](../../../server/lib/qiita.mjs)を認証なしで実行し、Qiitaから公開記事14件を取得した。本文や非公開フラグは返却データに含まれない。
+- 一時環境で旧設定にダミー値を指定し、[記事API](../../../server/api/articles.get.ts)と[保存用データの更新](../../../scripts/refresh-articles.mjs)の送信内容を検査した。認証ヘッダーとCookieはなく、非公開記事は除外された。Qiitaの429応答を再現すると記事APIは502を返し、保存済みの一覧は更新されなかった。
+- Node.js 24.22.1で `npm test` は[認証情報を送らないテスト](../../../tests/qiita.test.mjs)を含め10件成功。`npm run ci:quality` はエラーなし。既存のVueファイルに警告14件が残る。`.env.local` がない環境でも `docker compose config --quiet` が成功した。
+- `npm run build` とWrangler 4.168.0の `deploy --dry-run --config wrangler.jsonc` が成功した。クライアントとサーバーのビルドに旧環境変数名が含まれないことを確認した。この検証では本番にデプロイしていない。
+
 ## 2026年12月25日　CIとCloudflareのプレビュー
 
 - [PR #30の初回実行](https://github.com/sintaro-katuta/portfolio/actions/runs/51620274043) で、Biome、単体テスト9件、Nuxtビルド、WranglerのドライランとPlaywrightの36件が成功した。CI成果物のサイトアイコン2種はリポジトリのものと一致し、公開ファイルに認証情報の参照はなかった。
