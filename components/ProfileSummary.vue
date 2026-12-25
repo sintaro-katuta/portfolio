@@ -7,7 +7,7 @@ defineProps<{ page?: boolean }>();
     <ProfileAvatar :size="140" alt="勝田紳太郎のプロフィールアイコン" />
     <div>
       <component :is="page ? 'h2' : 'h3'" class="profile-name">勝田 紳太郎 <span lang="en">Sintaro Katuta</span></component>
-      <p>大阪でWeb開発をしています。作業中に思いついたことを残すアプリや、散歩しながら聴けるラジオなど、自分の暮らしの中で欲しくなったものをつくっています。</p>
+      <p>作業中のひらめきを書き留めるアプリや、散歩しながら聴けるラジオなど、日々の暮らしの中で自分が使いたいものをつくっています。</p>
       <SocialLinks />
     </div>
   </div>

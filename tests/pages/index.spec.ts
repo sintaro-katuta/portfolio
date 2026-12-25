@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { works } from "../../data/works";
 
 test.beforeEach(async ({ page }) => {
 	await page.route("**/api/articles", (route) => route.fulfill({ json: [] }));
 });
 
-test("トップから代表作・記事・プロフィールへ移動できる", async ({ page }) => {
+test("トップから全作品・記事・プロフィールへ移動できる", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
 		"Sintaro Katuta",
@@ -13,9 +14,12 @@ test("トップから代表作・記事・プロフィールへ移動できる",
 		page.getByRole("navigation").getByRole("link", { name: "Home" }),
 	).toHaveAttribute("aria-current", "page");
 	await expect(page.locator(".work-card")).toHaveCount(3);
+	await expect(page.locator(".work-directory .app-link")).toHaveCount(
+		works.length - 3,
+	);
 	await expect(page.locator(".article")).toHaveCount(3);
 	for (const [name, path] of [
-		["作品をすべて見る", "/works"],
+		["作品を種類別に見る", "/works"],
 		["記事をすべて見る", "/blog"],
 		["詳しく見る", "/profile"],
 	]) {
@@ -82,8 +86,11 @@ test("画面を狭めても各ページが横にはみ出さない", async ({ pa
 
 test.describe("JavaScriptを無効にした場合", () => {
 	test.use({ javaScriptEnabled: false });
-	test("代表作とQiitaへのリンクに直接アクセスできる", async ({ page }) => {
+	test("全作品とQiitaへのリンクに直接アクセスできる", async ({ page }) => {
 		await page.goto("/");
+		await expect(page.locator(".work-link, .app-link")).toHaveCount(
+			works.length,
+		);
 		await expect(page.locator(".work-link").first()).toHaveAttribute(
 			"href",
 			/^https:\/\//,
@@ -92,7 +99,8 @@ test.describe("JavaScriptを無効にした場合", () => {
 			"href",
 			/^https:\/\/qiita\.com\/sintaro-katuta\/items\//,
 		);
-		await page.getByRole("link", { name: "作品をすべて見る" }).click();
-		await expect(page.locator(".work-card").nth(3)).toBeVisible();
+		await page.getByRole("link", { name: "作品を種類別に見る" }).click();
+		await expect(page.locator(".work-card")).toHaveCount(works.length);
+		await expect(page.locator(".work-link").last()).toBeVisible();
 	});
 });

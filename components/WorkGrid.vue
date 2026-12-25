@@ -7,9 +7,12 @@ defineProps<{ items: Work[]; page?: boolean }>();
 <template>
   <div class="work-grid">
     <article v-for="(work, index) in items" :key="work.repo" class="work-card">
-      <div class="work-art" :class="{ 'flow-grid-art': work.repo === 'FlowGrid' }">
+      <div v-if="work.image" class="work-art">
         <img :src="'/images/works/' + work.image" alt="" width="960" height="540"
           :loading="index < 3 ? 'eager' : 'lazy'" />
+      </div>
+      <div v-else class="work-art artwork-icon" :data-tone="work.tone">
+        <WorkIcon :work="work" />
       </div>
       <div class="work-content">
         <div class="work-title">

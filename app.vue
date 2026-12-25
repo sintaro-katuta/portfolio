@@ -11,12 +11,12 @@ useSeoMeta({
 	ogSiteName: title,
 	ogLocale: "ja_JP",
 	ogUrl: () => origin + route.path,
-	ogImage: origin + "/images/portfolio.jpg",
+	ogImage: `${origin}/images/portfolio.jpg?v=20261225`,
 	ogImageType: "image/jpeg",
 	ogImageWidth: 1200,
 	ogImageHeight: 630,
 	ogImageAlt:
-		"Sintaro Katuta（勝田 紳太郎）と、大阪の川辺でノートパソコンを開く開発者と白い猫",
+		"Sintaro Katuta（勝田 紳太郎）。川辺でノートパソコンを開く丸眼鏡の開発者と白い猫",
 	twitterCard: "summary_large_image",
 });
 </script>

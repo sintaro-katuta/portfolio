@@ -2,11 +2,12 @@
 
 [ポートフォリオ](https://portfolio.sintaro-katuta.com/) · [作品](https://portfolio.sintaro-katuta.com/works) · [Qiitaの記事](https://portfolio.sintaro-katuta.com/blog) · [自己紹介](https://portfolio.sintaro-katuta.com/profile)
 
-Nuxt 4とVue 3で作った個人開発のポートフォリオです。Cloudflare Workersの静的アセットで4ページを配信し、記事一覧はサーバーから取得します。右上の月と太陽で大阪の昼景と夜景を切り替えられます。
+Nuxt 4とVue 3で作ったポートフォリオです。トップと作品一覧のどちらでも、Worksの右端でカードと[グリッド](tests/screenshot/works-grid.webp)を切り替えられます。ヘッダーの月と太陽で昼景と夜景が切り替わります。Cloudflare Workersの静的アセットで4ページを配信し、記事一覧はサーバーから取得します。
 
 ## 作品・記事・プロフィールを更新する
 
-- [data/works.ts](data/works.ts) の `works` に作品を追加します。配列の先頭3件がトップにも並びます。公開先や配布先がある場合は `link` にURLとボタン名を入れます。省略するとGitHubを案内します。カバー画像は [public/images/works](public/images/works) に16対9で置きます。
+- [data/works.ts](data/works.ts) の `works` に作品を追加します。トップと作品一覧の両方に全件が並び、トップのカード表示では先頭3件を大きく紹介します。公開先や配布先がある場合は `link` にURLとボタン名を入れます。省略するとGitHubを案内します。
+- [作品アイコン](public/images/icons)を用意し、`icon` に `/images/icons/ファイル名` を指定します。16対9のカバー画像があれば [public/images/works](public/images/works) に置き、`image` にファイル名を入れます。省略すると作品アイコンと `tone` の背景色を使います。
 - 記事一覧はローカルでも本番でも [Qiita](https://qiita.com/sintaro-katuta) の公開記事を認証なしで取得します。記事の追加や削除後に `yarn articles:refresh` を実行し、初期表示と取得失敗時に使う [data/articles.json](data/articles.json) の差分も確認します。
 - 自己紹介は [ProfileSummary.vue](components/ProfileSummary.vue) と [profile.vue](pages/profile.vue)、トップの一言は [index.vue](pages/index.vue) にあります。画面の配色とサイズは [main.css](assets/css/main.css) で調整できます。
 - アイコンは [assets/images/avatar.jpg](assets/images/avatar.jpg) をヘッダーと自己紹介で共用しています。差し替えるときは [タブ用](public/favicon.ico) と [ホーム画面用](public/icon.png) も再出力し、[nuxt.config.ts](nuxt.config.ts) のアイコンURLのバージョンを更新します。
