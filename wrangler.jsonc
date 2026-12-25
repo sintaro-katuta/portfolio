@@ -1,0 +1,17 @@
+{
+  "name": "sintaro-katuta-portfolio",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    { "pattern": "portfolio.sintaro-katuta.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash"
+  }
+}

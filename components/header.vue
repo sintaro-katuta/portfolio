@@ -1,42 +1,74 @@
-<template>
-  <header class="w-full bg-blue-800 p-2">
-    <div class="grid grid-flow-col">
-      <NuxtLink to="/"
-        class="w-fit font-robotoSlab text-xl font-bold text-white border-2 border-white p-1 rounded-lg hover:bg-blue-600">
-        {{ name }}
-      </NuxtLink>
-      <div class="flex items-center justify-center gap-6 max-md:hidden md:inline-flex">
-        <NuxtLink :to="'/' + link.toLowerCase()" v-for="link in links"
-          class="w-fit font-shipporiAntique text-md font-light text-white hover:bg-blue-600 p-2 rounded-lg">
-          {{ link }}
-        </NuxtLink>
-      </div>
-      <UIcon name="mi-menu" @click="toggleMenu" class="w-8 h-8 justify-self-end hover:bg-blue-600 p-2 rounded-lg max-md:block md:hidden" />
+<script setup lang="ts">
+const links = [
+	{ name: "Home", path: "/" },
+	{ name: "Works", path: "/works" },
+	{ name: "Articles", path: "/blog" },
+	{ name: "Profile", path: "/profile" },
+];
+const route = useRoute();
+const menuOpen = ref(false);
+const menuButton = ref<HTMLButtonElement>();
+const night = ref(false);
 
-      <div v-if="onMenu" class="top-0 left-0 w-full h-full bg-black bg-opacity-50 z-10 transition duration-300 ease-in-out">
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-900 p-4">
-          <UIcon name="mi-close" @click="closeMenu" class="w-8 h-8 flex justify-self-end hover:bg-blue-600 p-2 rounded-lg" />
-          <div class="flex flex-col gap-4 mt-4">
-            <NuxtLink :to="'/' + link.toLocaleLowerCase()" v-for="link in links"
-              class="w-fit font-shipporiAntique text-md font-light text-white hover:bg-blue-600 p-2 rounded-lg">
-              {{ link }}
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
+onMounted(() => {
+	night.value = document.documentElement.dataset.theme === "night";
+});
+
+function toggleTheme() {
+	night.value = !night.value;
+	const theme = night.value ? "night" : "day";
+	document.documentElement.dataset.theme = theme;
+	try {
+		localStorage.setItem("theme", theme);
+	} catch {
+		// The setting still applies to this visit if storage is disabled.
+	}
+}
+
+function closeOnBlur(event: FocusEvent) {
+	const header = event.currentTarget;
+	if (
+		header instanceof HTMLElement &&
+		!header.contains(event.relatedTarget as Node | null)
+	) {
+		menuOpen.value = false;
+	}
+}
+
+function dismissMenu() {
+	if (!menuOpen.value) return;
+	menuOpen.value = false;
+	menuButton.value?.focus();
+}
+
+watch(
+	() => route.fullPath,
+	() => {
+		menuOpen.value = false;
+	},
+);
+</script>
+
+<template>
+  <header class="site-header" @keydown.esc="dismissMenu" @focusout="closeOnBlur">
+    <div class="wrap header-inner">
+      <NuxtLink class="brand" to="/" aria-label="Sintaro Katuta ホーム" @click="menuOpen = false">
+        <ProfileAvatar :size="38" />
+        <span>sintaro-katuta</span>
+      </NuxtLink>
+      <button type="button" class="icon-button theme-switch" :aria-label="night ? 'ライトモードに切り替える' : 'ダークモードに切り替える'" @click="toggleTheme">
+        <SiteIcon class="moon-icon" name="moon" />
+        <SiteIcon class="sun-icon" name="sun" />
+      </button>
+      <button ref="menuButton" type="button" class="icon-button menu-switch" :aria-expanded="menuOpen" aria-controls="main-nav" :aria-label="menuOpen ? 'メニューを閉じる' : 'メニューを開く'" @click="menuOpen = !menuOpen">
+        <SiteIcon :name="menuOpen ? 'close' : 'menu'" />
+      </button>
+      <nav id="main-nav" aria-label="メイン" :class="{ 'is-open': menuOpen }">
+        <NuxtLink v-for="link in links" :key="link.path" :to="link.path" @click="menuOpen = false">
+          {{ link.name }}
+        </NuxtLink>
+      </nav>
     </div>
+    <div v-if="menuOpen" class="menu-backdrop" aria-hidden="true" @click="dismissMenu" />
   </header>
 </template>
-
-<script setup>
-const name = ref("Shintaro");
-const links = ref(["Profile", "Works", "Blog"]);
-
-const onMenu = ref(false);
-const toggleMenu = () => {
-	onMenu.value = !onMenu.value;
-};
-const closeMenu = () => {
-	onMenu.value = false;
-};
-</script>

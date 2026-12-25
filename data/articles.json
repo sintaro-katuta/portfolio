@@ -1,0 +1,154 @@
+[
+	{
+		"id": "e23a6d3a86207f048ace",
+		"title": "ChatGPTに課金したらGitHubのコミット数が前年同期比で約6倍になった話",
+		"date": "2026-12-23",
+		"tags": [
+			"ChatGPT",
+			"AI",
+			"個人開発",
+			"GitHub",
+			"振り返り"
+		]
+	},
+	{
+		"id": "1e70a8061c97728f1e3d",
+		"title": "AIにコードを書かせるほど、自分が何を考えたか忘れていくので分報アプリを作った",
+		"date": "2026-06-27",
+		"tags": [
+			"AI",
+			"分報",
+			"個人開発",
+			"Tauri",
+			"AIエージェント"
+		]
+	},
+	{
+		"id": "22816ad3e673d32e532a",
+		"title": "【3分で読める】ポモドーロの「5分休憩」を改造したら、生産性と記録習慣が1.5倍に爆上がりした話 🚀",
+		"date": "2025-10-18",
+		"tags": [
+			"ポエム",
+			"pomodoro",
+			"生産性向上",
+			"Obsidian"
+		]
+	},
+	{
+		"id": "1757e5353445a8d954c2",
+		"title": "まだこんな使い方してない？",
+		"date": "2024-11-08",
+		"tags": [
+			"Git",
+			"GitHub",
+			"ポエム"
+		]
+	},
+	{
+		"id": "6b4b1b2a7e52c1e181ad",
+		"title": "HeadlessUIが便利すぎた",
+		"date": "2024-06-04",
+		"tags": [
+			"フレームワーク",
+			"Vue.js",
+			"便利",
+			"tailwindcss",
+			"headlessUi"
+		]
+	},
+	{
+		"id": "f7d3c5a2026fbfc17698",
+		"title": "Vueに早く出会いたかった",
+		"date": "2024-05-31",
+		"tags": [
+			"Vue.js"
+		]
+	},
+	{
+		"id": "37ac31ca74c11f047304",
+		"title": "【個人開発】Bun + Vite + Remixを使い、１ヶ月でWebアプリ作ってみた　~開発編",
+		"date": "2024-04-30",
+		"tags": [
+			"Remix",
+			"個人開発",
+			"vite",
+			"Bun"
+		]
+	},
+	{
+		"id": "a25791c0c5250ab674c9",
+		"title": "【個人開発】Bun + Vite + Remixを使い、１ヶ月でWebアプリ作ってみた　~感想編",
+		"date": "2024-03-29",
+		"tags": [
+			"Remix",
+			"個人開発",
+			"vite",
+			"Bun"
+		]
+	},
+	{
+		"id": "8d730cc9e1ade4439079",
+		"title": "【備忘録】Next.jsでQRコード生成と読み込み",
+		"date": "2024-02-06",
+		"tags": [
+			"TypeScript",
+			"QRコード",
+			"備忘録",
+			"React",
+			"Next.js"
+		]
+	},
+	{
+		"id": "257bdb0f681f03d0ebad",
+		"title": "【備忘録】Supabaseでcreated_atを日本時間にする",
+		"date": "2024-01-11",
+		"tags": [
+			"備忘録",
+			"prisma",
+			"Supabase"
+		]
+	},
+	{
+		"id": "46ad67505f49e1f19eb6",
+		"title": "【備忘録】Next.jsのAppRouterでのAPIについて（Prismaを使用）",
+		"date": "2023-12-26",
+		"tags": [
+			"API",
+			"TypeScript",
+			"備忘録",
+			"Next.js",
+			"prisma"
+		]
+	},
+	{
+		"id": "00ae77a832e4ed1291d7",
+		"title": "【備忘録】Dockerを使ってBunを使って、Next.jsを起動する",
+		"date": "2023-11-13",
+		"tags": [
+			"Node.js",
+			"Docker",
+			"備忘録",
+			"Next.js",
+			"Bun"
+		]
+	},
+	{
+		"id": "cc60adfb653d284ef7f0",
+		"title": "[備忘録]Next.js13の動的ルーティングのパラメーター取得",
+		"date": "2023-10-23",
+		"tags": [
+			"備忘録",
+			"Next.js"
+		]
+	},
+	{
+		"id": "85d5974cfbbc4d9a8fb4",
+		"title": "[備忘録]Next.js13でLinkで飛んだときに表示されない",
+		"date": "2023-10-10",
+		"tags": [
+			"初心者",
+			"備忘録",
+			"Next.js"
+		]
+	}
+]

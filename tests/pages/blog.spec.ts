@@ -3,14 +3,13 @@ import { expect, test } from "@playwright/test";
 test("自サイトのAPIから記事を表示し、ブラウザからQiita APIを直接呼ばない", async ({
 	page,
 }) => {
-	const origin = "http://localhost:3000";
 	const title = "公開記事のテスト";
 	let directCalls = 0;
 	await page.route("https://qiita.com/api/**", (route) => {
 		directCalls++;
 		return route.abort();
 	});
-	await page.route(`${origin}/api/articles`, (route) =>
+	await page.route("**/api/articles", (route) =>
 		route.fulfill({
 			json: [
 				{
@@ -30,10 +29,35 @@ test("自サイトのAPIから記事を表示し、ブラウザからQiita API�
 		}),
 	);
 	// Enter through the client router so the fixture also covers SSR-enabled pages.
-	await page.goto(origin, { waitUntil: "networkidle" });
+	await page.goto("/", { waitUntil: "networkidle" });
 	await page.locator('a[href="/blog"]:visible').first().click();
-	await expect(page).toHaveURL(`${origin}/blog`);
+	await expect(page).toHaveURL(/\/blog$/);
 	await expect(page.locator(".article")).toHaveCount(1);
-	await expect(page.locator(".article .title, .article h3")).toHaveText(title);
+	await expect(page.locator(".article-title")).toHaveText(title);
+	await expect(page.locator(".article")).toHaveAttribute(
+		"href",
+		"https://qiita.com/sintaro-katuta/items/0123456789abcdefabcd",
+	);
+	await expect(page.locator(".article .likes")).toContainText("3");
+	await expect(page.locator(".article time")).toHaveAttribute(
+		"datetime",
+		"2026-12-01",
+	);
 	expect(directCalls).toBe(0);
+});
+
+test("API障害時も保存済みの記事からQiitaへ移動できる", async ({ page }) => {
+	await page.route("**/api/articles", (route) =>
+		route.fulfill({ status: 502, json: { message: "Qiita unavailable" } }),
+	);
+	await page.goto("/blog");
+	await expect(
+		page.getByRole("status").filter({ hasText: "保存済み" }),
+	).toBeVisible();
+	const articles = page.locator("a.article");
+	expect(await articles.count()).toBeGreaterThan(0);
+	await expect(articles.first()).toHaveAttribute(
+		"href",
+		/^https:\/\/qiita\.com\/sintaro-katuta\/items\/[a-f0-9]{20}$/,
+	);
 });

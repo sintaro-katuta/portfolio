@@ -1,54 +1,57 @@
-# ポートフォリオ
+# Sintaro Katuta | 勝田 紳太郎
 
-[ポートフォリオサイトはこちら！](https://sintaro-katuta-portfolio.vercel.app)
+[ポートフォリオ](https://portfolio.sintaro-katuta.com/) · [作品](https://portfolio.sintaro-katuta.com/works) · [Qiitaの記事](https://portfolio.sintaro-katuta.com/blog) · [自己紹介](https://portfolio.sintaro-katuta.com/profile)
 
-## Configuration
+Nuxt 4とVue 3で作った個人開発のポートフォリオです。Cloudflare Workersの静的アセットで4ページを配信し、記事一覧はサーバーから取得します。右上の月と太陽で大阪の昼景と夜景を切り替えられます。
 
-- Frontend
-  - Nuxt
-  - NuxtUI
-  - test
-    - playwright
-  - lint
-    - biome
-  - deploy
-    - vercel
+## 作品・記事・プロフィールを更新する
 
-## Setup
+- [data/works.ts](data/works.ts) の `works` に作品を追加します。配列の先頭3件がトップにも並びます。公開先や配布先がある場合は `link` にURLとボタン名を入れます。省略するとGitHubを案内します。カバー画像は [public/images/works](public/images/works) に16対9で置きます。
+- 記事は [Qiita](https://qiita.com/sintaro-katuta) の公開記事を読み込みます。通常はトークン不要です。記事の追加や削除後に `yarn articles:refresh` を実行し、初期表示と取得失敗時に使う [data/articles.json](data/articles.json) の差分も確認します。
+- 自己紹介は [ProfileSummary.vue](components/ProfileSummary.vue) と [profile.vue](pages/profile.vue)、トップの一言は [index.vue](pages/index.vue) にあります。画面の配色とサイズは [main.css](assets/css/main.css) で調整できます。
+- アイコンは [assets/images/avatar.jpg](assets/images/avatar.jpg) をヘッダーと自己紹介で共用しています。差し替えるときは [タブ用](public/favicon.ico) と [ホーム画面用](public/icon.png) も再出力し、[nuxt.config.ts](nuxt.config.ts) のアイコンURLのバージョンを更新します。
 
-Make sure to install dependencies:
+## ローカルで確認する
 
-```bash
-yarn install
+Node.js 24とYarn Classic 1.22.22を使います。依存関係は `yarn.lock` で固定しています。
+
+```sh
+yarn install --frozen-lockfile
+yarn dev
 ```
 
-## Development Server
+開発サーバーは [localhost:3000](http://localhost:3000) です。テスト用ブラウザーは初回にインストールします。
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# Server startup
-yarn dev
-
-# Using Formats
-yarn format {path}
-
-# E2E Testing.
+```sh
+yarn test
+yarn ci:quality
+yarn playwright install
 yarn e2e
 ```
 
-## Production
+## CIとデプロイ
 
-Build the application for production:
+[GitHub Actions](https://github.com/sintaro-katuta/portfolio/actions/workflows/portfolio.yml) の [設定](.github/workflows/portfolio.yml) で、Biome、単体テスト、Nuxtビルド、Wranglerのドライラン、3ブラウザーのPlaywrightを実行します。
 
-```bash
+- `master` 向けのPRはチェック成功後にCloudflareのプレビューを更新します。URLは[デプロイ履歴](https://github.com/sintaro-katuta/portfolio/deployments)で確認できます。PRを閉じると削除します。フォークとDependabotのPRは検査のみです。
+- `master` にマージすると再検査し、合格したビルドを本番へ公開します。配信されたビルドID、サイト、記事APIまで確認します。
+- 初期設定にはGitHub ActionsのSecretsが2件必要です。[運用手順](docs/delivery/portfolio-cloudflare/operations.md) を参照してください。[vercel.json](vercel.json) でこの設定を含むブランチのVercel自動デプロイを無効化します。
+
+## 手元でCloudflareの動作を確認する
+
+対象は [wrangler.jsonc](wrangler.jsonc) に書いた `portfolio.sintaro-katuta.com` のみです。初回の認証、エラー時の確認と切り戻しは [運用手順](docs/delivery/portfolio-cloudflare/operations.md) にあります。
+
+```sh
 yarn build
+yarn cf:check
+yarn cf:preview
 ```
 
-Locally preview production build:
+[127.0.0.1:8787](http://127.0.0.1:8787/) で確認し、プレビューを終了します。次のコマンドはビルド済みの内容を本番に反映し、公開URLを検査します。
 
-```bash
-yarn preview
+```sh
+yarn cf:deploy
+yarn cf:verify
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+[要件](docs/delivery/portfolio-cloudflare/requirements.md) · [画面と配信の設計](docs/delivery/portfolio-cloudflare/design.md) · [素材と生成プロンプト](docs/delivery/portfolio-cloudflare/artwork.md) · [検証記録](docs/delivery/portfolio-cloudflare/verification.md)
