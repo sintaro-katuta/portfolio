@@ -8,7 +8,6 @@ services:
       - "127.0.0.1:8080:8080"
     environment:
       - NODE_ENV=development
-    env_file: .env.local
     volumes:
       - .:/app
       - /app/node_modules
