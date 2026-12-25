@@ -3,8 +3,9 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { categories, works } from "../data/works.ts";
 
-test("作品には重複のない公開リポジトリ、カバーと紹介文がある", async () => {
-	assert.ok(works.length >= 3);
+test("作品ごとに名前、リポジトリ、紹介文と表示用の画像がある", async () => {
+	assert.ok(works.length >= 17);
+	assert.equal(new Set(works.map((work) => work.name)).size, works.length);
 	assert.equal(new Set(works.map((work) => work.repo)).size, works.length);
 	assert.deepEqual(
 		new Set(works.map((work) => work.category)),
@@ -12,12 +13,14 @@ test("作品には重複のない公開リポジトリ、カバーと紹介文�
 	);
 	for (const work of works) {
 		assert.match(work.repo, /^[\w.-]+$/);
-		assert.ok(work.description && work.technologies.length);
-		const file = new URL(
-			`../public/images/works/${work.image}`,
-			import.meta.url,
-		);
-		assert.ok((await readFile(file)).length > 0);
+		assert.ok(work.name && work.description && work.technologies.length);
+		const images = [work.icon];
+		if (work.image) images.push(`/images/works/${work.image}`);
+		for (const path of images) {
+			assert.match(path, /^\/[\w/-]+\.(png|webp|svg|jpg)$/);
+			const file = new URL(`../public${path}`, import.meta.url);
+			assert.ok((await readFile(file)).length > 0, path);
+		}
 		if (work.link) assert.equal(new URL(work.link.url).protocol, "https:");
 	}
 });

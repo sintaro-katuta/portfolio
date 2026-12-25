@@ -38,13 +38,32 @@ test("ヘッダーと自己紹介で同じプロフィール画像が読み込�
 	}
 });
 
-test("プロフィールに名前、拠点、趣味と技術を掲載する", async ({ page }) => {
+test("トップとプロフィールは地域を強調せず、名前と活動を紹介する", async ({
+	page,
+}) => {
+	for (const path of ["/", "/profile"]) {
+		await page.goto(path);
+		await expect(page.getByRole("main")).not.toContainText("大阪");
+		for (const selector of [
+			'meta[name="description"]',
+			'meta[property="og:description"]',
+			'meta[property="og:image:alt"]',
+		]) {
+			await expect(page.locator(selector)).toHaveAttribute(
+				"content",
+				/^(?!.*大阪).+/,
+			);
+		}
+	}
+});
+
+test("プロフィールに名前、趣味と技術を掲載する", async ({ page }) => {
 	await page.goto("/profile");
 	const main = page.getByRole("main");
 	await expect(main.getByRole("heading", { level: 2 })).toContainText(
 		"勝田 紳太郎",
 	);
-	for (const term of ["大阪", "趣味", "ガジェット", "得意な言語", "Python"]) {
+	for (const term of ["趣味", "ガジェット", "得意な言語", "Python"]) {
 		await expect(main).toContainText(term);
 	}
 	await expect(

@@ -1,12 +1,71 @@
 # 素材と制作記録
 
-大阪の風景4点と作品カバー5点は組み込みの画像生成機能（ImageGen）で作成した。掲載用にWebPへ変換している。カバーは各作品の内容を表すイラスト。
+川辺の風景4点と作品カバー5点は組み込みの画像生成機能（ImageGen）で作成した。掲載用にWebPへ変換している。カバーは各作品の内容を表すイラスト。
 
 - [月影機関のカバー](../../../public/images/works/tsukikage.webp) は [silverball-chronicles](https://github.com/sintaro-katuta/silverball-chronicles) のゲーム内素材 `moon-castle-v1.png` を使用。
 - [FlowGridのマーク](../../../public/images/works/flowgrid.svg) は [FlowGrid](https://github.com/sintaro-katuta/FlowGrid) のSVG。方眼はCSSで描画。
 - [本人のアイコン](../../../assets/images/avatar.jpg) は2026年12月24日に確認した [GitHub](https://github.com/sintaro-katuta) と [Qiita](https://qiita.com/sintaro-katuta) 共通の公開画像。460×460の元データをそのまま [ProfileAvatar.vue](../../../components/ProfileAvatar.vue) で表示する。タブ用の [favicon.ico](../../../public/favicon.ico) は16・32・48px、ホーム画面用の [icon.png](../../../public/icon.png) は180pxで同じ絵を書き出した。
 - [SNS共有用画像](../../../public/images/portfolio.jpg) は、トップと共通の背景・書体を使い、1200×630ピクセルでブラウザーから書き出した。
 - [Plus Jakarta Sans](../../../public/fonts/plus-jakarta-sans.ttf) は [Google Fonts](https://github.com/google/fonts/tree/main/ofl/plusjakartasans) から取得し、[SIL Open Font License](../../../public/fonts/OFL.txt) を同梱。
+
+## 2026年12月25日　トップの人物と作品アイコン
+
+組み込みのImageGenで、既存の昼夜の風景4点をそれぞれ編集した。茶色の髪、丸眼鏡、白い服をプロフィール画像に合わせて、川辺でパソコンを開く姿を描いた。背景は [public/images/scene](../../../public/images/scene) にWebPで保存した。SNS共有用画像も新しい昼景から書き出した。次の4件が今回の編集時の指示で、各画像の節には初回生成時の指示を残している。
+
+<details>
+<summary>public/images/scene/osaka-day.webp</summary>
+
+```text
+Edit the FIRST image only. This is the real ultra-wide 3:1 banner for a personal portfolio. Image 2 is the owner's avatar, for character design reference only. Keep the exact original full panorama in one image, the exact framing, same left 55% of empty pale blue sky for webpage text, bright blue sky at upper right, Japanese city skyline along bottom edge, tiny tower, train and bridge, tree, sparkling river, grass and flowers, laptop, white sneakers, navy backpack, white kitten. Preserve the existing exquisite Japanese video-game pixel art style, crisp hard square pixels with limited-color clusters, same scale, colors and lighting, absolutely no text or graphics added. Change ONLY the young adult developer in the lower right to unmistakably depict the person in the avatar. He is sitting on the bank in precisely the same location and scale, looking down at his laptop keyboard, now in a clear side profile facing LEFT, visible soft cheek and eye behind very clearly defined black ROUND wire-rimmed glasses with a round lens and side temple. Give him the same smooth warm light chestnut brown center-parted hair in two rounded curtains with the central wisp like the avatar, a round friendly face, calm expression, plain off-white long-sleeve crewneck shirt without hood, navy trousers. Keep one person. His head should read clearly in the small landscape but be naturally proportional for the seated pixel-art adult, no pasted portrait, do NOT face fully away, glasses have to be clearly visible. Keep natural hands on an open laptop on his lap, without changing the pose or scene. Maintain the wide canvas, no zoom, no crop, no lettering, no watermark, no border.
+```
+
+</details>
+
+<details>
+<summary>public/images/scene/osaka-night.webp</summary>
+
+```text
+Edit only the FIRST image, a super-wide 3:1 night banner. Make the guy working on a laptop match the same person in the SECOND picture exactly, in the same pose, size, gaze and position. Picture 3 is the character reference. The entire first image remains a full-bleed NIGHT scene, same charming 16-bit pixel-art rendering. Keep the deep indigo empty sky occupying the full left half of the night scene. Keep the first image's crescent moon, clouds, foreground tree and leaves, grass, fireflies, tower, city lights, white cat, backpack and laptop. Replace ONLY the black-haired hoodie wearer with the seated developer from the day scene in image 2, turned in exactly the same visible LEFT SIDE PROFILE looking toward his open laptop, center parted warm light chestnut brown curtain hair, very prominent black wire rim round glasses with a visible side temple, cream-white crew-neck long sleeve shirt (NO hood), navy pants, white shoes, hands typing. Use the same face and rounded brown hairstyle, don't turn his back to us or turn towards the camera. Match the second image's geometry so the two fit on top of each other. Nighttime blue rim lighting from the moon and soft aqua light from the laptop screen on his face and hands, gentle warm cheeks and subtle highlights, brown hair and glasses must remain legible against the night. Preserve sharp, clean hard-edged pixels in all parts of the original scene. NO UI, no letters, no watermark, no border. Exact original extreme panoramic 3:1 canvas.
+```
+
+</details>
+
+<details>
+<summary>public/images/scene/osaka-mobile-day.webp</summary>
+
+```text
+Edit the FIRST image for a vertically framed mobile website version. Keep the exact first image's frame, original 900 x 1000 aspect ratio, content, arrangement, proportions, sunny summer Japanese pixel art style, colors and lighting with all subjects in the BOTTOM third, keeping the top 53 percent completely empty flat light blue sky for the page's overlay text. Change ONLY the person typing on their open laptop to the exact same character as image 2 (a wider illustration for the same page). Picture 3 is the original character avatar. Draw the new young adult developer seated in the same place in the first picture, natural side profile facing LEFT, tilted down slightly looking at his laptop, hands typing, a prominent pair of distinctive ROUND black wire glasses clearly visible, warm chestnut center parted rounded curtain hair, calm soft round face, plain white crewneck long sleeve shirt not a hoodie, navy pants, white sneakers. Keep his head at around x=75% of width, y=71% of height, small scale. Keep backpack, white cat, tower, miniature train, river and grass exactly where they were in picture 1. Render in the same pixel art as the original image and preserve the layout and ALL the blank sky above! Do not zoom, no additional elements, no texts, no lettering, no watermark or border.
+```
+
+</details>
+
+<details>
+<summary>public/images/scene/osaka-mobile-night.webp</summary>
+
+```text
+Edit the FIRST image for a portrait mobile website. Keep its exact portrait framing 9:10, the first image's midnight blue night sky (top 50% deliberately blank for web page text), bright stars and crescent moon at upper right. Preserve distant warm lights, glowing tower, grass, white kitten, river, bridge, train and backpack, colors and original detailed 16-bit Japanese game pixel art style. Change only the laptop user to the same person from pictures 2, 3 and 4. Picture 2 is this exact scene's daytime version; picture 3 is the NIGHT reference for the new developer's hairstyle, face, pose and clothes; picture 4 is the original avatar. Match the look and size of the developer of picture 2, his face in SIDE PROFILE towards the LEFT, concentrating calmly on his open laptop, both hands typing, round black-framed glasses with clearly visible round lens, warm chestnut brown center-parted curtains, simple off-white crew-neck long sleeve shirt with cool moonlight highlights, NO hood, navy pants and white sneakers. Scale should stay the same with his head at about 75% of width, 70% of height. Match the nighttime light in picture 3, soft mint glow on the face from laptop screen, subtle warm rim on the rounded brown hair. Pixel art, no zoom or crop, NO UI, no letters, no text, no borders.
+```
+
+</details>
+
+### 作品アイコンの出典
+
+[アイコンの一覧](../../../public/images/icons)を[作品情報](../../../data/works.ts)から参照する。SVGは原寸のまま、ラスター画像は表示用に縮小してWebPに変換した。
+
+| 作品 | 公開リポジトリ内の素材 |
+| --- | --- |
+| ながら放送 | `nagara-broadcast/public/favicon.svg` |
+| MyTimes | `MyTimes/public/icon.svg` |
+| Tsuzuri | `Tsuzuri/app/icon.png` |
+| トレーニングノート | `training-note/front/training-note/public/icon512_maskable.png` |
+| Foop | `GY_project/public/images/apple-touch-icon.png` |
+| Pulse | `pulse/front/pulse/public/pulseIcon.png` |
+| Time Extension | `time-extension/images/icon128.png` |
+| ガチャクリエイター | `SIC_GATYA/static/img/gachagacha.png` |
+| FlowGrid | `FlowGrid/front/static/FlowGrid.svg` |
+| 月影機関・わたわた・Somio | 本サイトの[作品カバー](../../../public/images/works)をアイコン枠に合わせて表示 |
+| OVERTIME・anasis・タイピング記録・WebSocketチャット | 展示用に制作したSVG |
+| ポートフォリオ | [ホーム画面用アイコン](../../../public/icon.png) |
 
 ## [public/images/scene/osaka-day.webp](../../../public/images/scene/osaka-day.webp)
 

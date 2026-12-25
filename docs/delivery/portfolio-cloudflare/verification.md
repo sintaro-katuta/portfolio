@@ -1,5 +1,14 @@
 # ポートフォリオの検証記録
 
+## 2026年12月25日　全作品の表示と人物の更新（条件1・2・4）
+
+[トップ](../../../tests/screenshot/home.webp) · [スマホのグリッド](../../../tests/screenshot/works-grid.webp) · [スマホの夜景](../../../tests/screenshot/mobile-night.webp) · [プロフィール](../../../tests/screenshot/profile-content.png)
+
+- 本人の公開リポジトリ22件のうち、プロフィール1件と環境設定4件を除く17作品を掲載。Foopの旧公開先はHTTP 503のため、ソースコードへ案内する。
+- [トップ](../../../tests/pages/index.spec.ts)と[一覧](../../../tests/pages/work.spec.ts)で全作品へのリンク、キーボード操作、4列表示、再読み込み後の表示形式、絞り込みを検証した。[自己紹介](../../../tests/pages/profile.spec.ts)では本文と共有用の説明に地域の強調が残っていないことを確認した。
+- ローカルのビルドをPlaywrightで開き、Chromium・Firefox・WebKitの合計45件が成功。Chromiumでは幅320〜1920pxの33段階でトップ、作品一覧、グリッドを確認した。横方向のはみ出しはなく、グリッドの全作品名が2行以内に収まった。実機での確認は行っていない。
+- Node.js 24で単体テスト10件、ビルド、Wranglerのドライランが成功。Biomeの検査はエラーなし。Vueのテンプレートで参照する変数などに未使用の警告が16件ある。
+
 ## 2026年12月25日　Qiitaの認証処理を削除（条件3）
 
 - [記事の取得](../../../server/lib/qiita.mjs)を認証なしで実行し、Qiitaから公開記事14件を取得した。本文や非公開フラグは返却データに含まれない。
@@ -18,15 +27,13 @@
 
 [本番](https://portfolio.sintaro-katuta.com/) はCloudflare Workersの `sintaro-katuta-portfolio` で配信。アイコン更新後の検証済みバージョンは `44acae3c-8c08-4db8-a873-63b6119acf85`。直前の検証済みバージョンは `37dfc06b-7e58-4b76-b0f5-b47944563ac1`。
 
-[トップの画面](../../../tests/screenshot/home.webp) · [スマホの夜景](../../../tests/screenshot/mobile-night.webp) · [プロフィール](../../../tests/screenshot/profile-content.png)
-
 ## アイコンの更新
 
 - 2025年4月のプロフィール画像を、GitHubとQiitaで共通の2026年6月の画像に差し替えた。本番のヘッダー・自己紹介・404画面で参照するJPEGは、両サービスから取得した画像とバイト単位で一致。タブ用ICOとホーム画面用PNGも本番で照合済み。
 - [プロフィールの回帰テスト](../../../tests/pages/profile.spec.ts) を追加。画像差し替え後の12シナリオを3ブラウザーで実行し36件成功。見出しを名札に調整したあと、アイコンの参照を含むプロフィールの3シナリオを再実行し9件成功。
 - 変更は手動でCloudflareに反映した。GitHub上の [Code quality](https://github.com/sintaro-katuta/portfolio/actions/runs/51530965443) と [Playwright Tests](https://github.com/sintaro-katuta/portfolio/actions/runs/51530965472) の実行記録は、別途マージされた [PR #29](https://github.com/sintaro-katuta/portfolio/pull/29) のmasterへのpushに対応する。
 
-## 受け入れ条件と結果
+## 初回公開時の受け入れ条件と結果
 
 | 条件 | 確認内容 | 結果 |
 | --- | --- | --- |
